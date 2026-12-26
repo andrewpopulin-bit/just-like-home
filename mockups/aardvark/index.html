@@ -67,10 +67,17 @@ nav .tel{font-weight:650;white-space:nowrap}
 .facts div:first-child b{font-size:clamp(110px,17vw,270px);line-height:.78;margin-bottom:.12em}
 .facts p{margin-top:12px;max-width:24em}
 
+/* wide photo that opens up as you reach it */
+.wide{position:relative;height:190vh;background:var(--deep)}
+.wide div{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.wide img{width:100%;height:100%;object-fit:cover;display:block}
+.js .wide img{will-change:clip-path,transform}
 /* section cut */
-.dig{position:relative;height:760vh;background:var(--soil)}
+.dig{position:relative;height:860vh;background:var(--soil)}
 .view{--panel:#cfe3ea;--tone:#0c2016;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);background:var(--panel);color:var(--tone);transition:background .7s,color .5s}
-#world{grid-area:1/2;width:100%;height:100%;display:block}
+.shots{grid-area:1/2;position:relative;overflow:hidden;background:var(--soil)}
+.shot{position:absolute;inset:0;overflow:hidden}
+.shot>*{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;display:block}
 .panel{grid-area:1/1;position:relative;padding:96px var(--gut) clamp(28px,6vh,60px);display:flex;flex-direction:column;justify-content:space-between}
 .panel h2{font:600 17px/1.4 var(--sans);letter-spacing:0}
 .card{display:grid;list-style:none;align-items:center}
@@ -81,8 +88,6 @@ nav .tel{font-weight:650;white-space:nowrap}
 .card p{font-size:18px;max-width:25em}
 .rule{font-variant-numeric:tabular-nums}
 .rule b{display:block;font:400 clamp(30px,4vw,60px)/1 var(--serif)}
-.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
-@keyframes sway{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
 .snout{transform-box:fill-box;transform-origin:88% 20%;animation:sniff 2.6s ease-in-out infinite alternate}
 @keyframes sniff{to{transform:rotate(-5deg)}}
 .dirt{animation:fling 1.3s linear infinite}
@@ -129,12 +134,12 @@ footer span:last-child{margin-left:auto}
  .facts{grid-template-columns:1fr 1fr}.facts div:first-child{grid-column:1/-1}
  .build{grid-template-columns:minmax(0,1fr)}.sms{position:static}
  .view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
- #world{grid-area:1/1}.panel{grid-area:2/1;padding:22px var(--gut) 26px;gap:16px}
+ .shots{grid-area:1/1}.panel{grid-area:2/1;padding:22px var(--gut) 26px;gap:16px}
  .card{align-items:start}.card h3{font-size:38px;margin-bottom:10px}.card p{font-size:17px}
  .rule{display:flex;align-items:baseline;gap:10px}.rule b{font-size:30px}.panel h2{font-size:15px}
  footer span:last-child{margin-left:0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.js .copy h1 .l>span{transform:none}.hero{height:100vh;height:100svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.js .copy h1 .l>span{transform:none}.hero,.wide{height:100vh;height:100svh}}
 </style>
 </head>
 <body>
@@ -176,9 +181,21 @@ footer span:last-child{margin-left:auto}
  </div>
 </section>
 
+<div class="wide" id="wide"><div><img src="photos/garden.jpg" alt="A backyard with a clean cut lawn and a tall clipped hedge"></div></div>
+
 <section class="dig" id="jobs">
  <div class="view" id="view">
-  <svg id="world" viewBox="0 0 1600 4200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <!-- To swap a photo, replace the file of the same name in the photos folder -->
+  <div class="shots" id="shots">
+   <div class="shot"><img src="photos/tree.jpg" alt="Pole saw cutting through a tree limb"></div>
+   <div class="shot"><img src="photos/hedge.jpg" alt="Hedge trimmer running along a thick green hedge" style="object-position:70% 50%"></div>
+   <div class="shot"><img src="photos/walls.jpg" alt="Terraced stone retaining walls planted with flowers"></div>
+   <div class="shot"><img src="photos/mowing.jpg" alt="Knee high grass being cut in low sun" style="object-position:58% 50%"></div>
+   <div class="shot"><img src="photos/paving.jpg" alt="Grey pavers being laid on a gravel base" style="object-position:30% 50%"></div>
+   <div class="shot"><img src="photos/weeding.jpg" alt="Wheelbarrow full of pulled weeds beside a rake and hoe" style="object-position:62% 50%"></div>
+   <div class="shot"><img src="photos/digging.jpg" alt="Boot pushing a spade into garden soil" style="object-position:48% 50%"></div>
+   <div class="shot"><svg id="world" viewBox="600 3060 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An aardvark digging in its burrow"></svg></div>
+  </div>
   <div class="panel"><h2>What he does, from the treetops down</h2>
   <ul class="card" id="card">
    <li><h3>Tree lopping</h3><p>Dead limbs, branches over the roof, trees that have outgrown the block.</p></li>
@@ -187,7 +204,8 @@ footer span:last-child{margin-left:auto}
    <li><h3>Mowing</h3><p>One big cut to get it back, or a regular tidy so it stays that way.</p></li>
    <li><h3>Turf and paving</h3><p>New lawn where it’s bare. Hard ground where grass was never going to work.</p></li>
    <li><h3>Weeding and mulching</h3><p>Weeds out by the root, then mulch over the top to slow the next lot.</p></li>
-   <li><h3>Digging and planting</h3><p>Holes, trenches, garden beds. The name didn’t come from nowhere.</p></li>
+   <li><h3>Digging and planting</h3><p>Holes, trenches and garden beds, ready for whatever you want to grow.</p></li>
+   <li><h3>Aardvarks dig</h3><p>The name had to come from somewhere.</p></li>
   </ul>
   <p class="rule"><b id="depth">9.0 m</b><span id="where">above the lawn</span></p></div>
  </div>
@@ -214,7 +232,7 @@ footer span:last-child{margin-left:auto}
  <a class="num" id="num" href="tel:+61420767706" aria-label="Call 0420 767 706">0420 767 706</a>
  <p>If he doesn’t pick up, he’s probably got the mower going. Leave your name, suburb and what needs doing.</p>
  <svg id="edge" preserveAspectRatio="none" viewBox="0 0 1600 240" aria-hidden="true"></svg>
- <footer><span>A1 Aardvark Budget Gardening Service</span><span>ABN 71 830 066 015</span><span>Design concept, not the official website</span></footer>
+ <footer><span>A1 Aardvark Budget Gardening Service</span><span>ABN 71 830 066 015</span><span>Design concept, not the official website. Photos are stock.</span></footer>
 </section>
 </main>
 
@@ -366,51 +384,18 @@ function lawn(){
  $('again').onclick=()=>{growing=performance.now();$('again').classList.remove('on')};
 }
 
-/* ───────── The section cut ───────── */
+/* ───────── The jobs ───────── */
 const G=2300; /* lawn level in the drawing */
 {
  const r=rng(21),f=n=>n.toFixed(1),o=[],P=(d,c,x='')=>o.push(`<path d="${d}" fill="${c}" ${x}/>`),L=(d,c,w,x='')=>o.push(`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`);
- o.push(`<defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#8fc1d4"/><stop offset=".6" stop-color="#cfe5ea"/><stop offset="1" stop-color="#f6ecd2"/></linearGradient><linearGradient id="so" x2="0" y2="1"><stop stop-color="#6b3a22"/><stop offset=".45" stop-color="#43231a"/><stop offset="1" stop-color="#24130f"/></linearGradient><linearGradient id="tr" x2="1"><stop stop-color="#f3ebdd"/><stop offset=".45" stop-color="#d9cbb8"/><stop offset="1" stop-color="#8d7f78"/></linearGradient><clipPath id="hc"><path d="M690 1580Q690 1552 718 1550H1130Q1158 1552 1158 1580V${G}H690Z"/></clipPath></defs><rect width="1600" height="${G+10}" fill="url(#sk)"/>`);
- [['#bcd8e1',1500,120],['#9fc3d1',1640,95],['#84afbf',1770,80],['#6b9c9c',1950,60]].forEach(([c,y,a],i)=>{let d=`M0 ${G}V${y}`;for(let x=0;x<=1600;x+=20)d+=`L${x} ${f(y+Math.sin(x/190+i*2)*a*.6+Math.sin(x/71+i)*a*.22+Math.sin(x/23+i*4)*a*.05)}`;P(d+`V${G}Z`,c)});
- /* gum tree */
- o.push('<g id="canopy"><g class="sway" style="animation-duration:11s">');
- const limb=(d,w)=>{L(d,'#8d7f78',w);L(d,'#e9dfcf',w*.62,`transform="translate(${-w*.13} 0)"`)};
- const leafy=(cx,cy,R,n,cols)=>{for(let i=0;i<n;i++){const a=r()*6.283,q=Math.sqrt(r())*R,x=cx+Math.cos(a)*q*1.25,y=cy+Math.sin(a)*q*.72,l=34+r()*40,b=.5+r()*2.1,dx=Math.cos(b)*l,dy=Math.sin(b)*l,k=l*.17;P(`M${f(x)} ${f(y)}q${f(dx*.5+k)} ${f(dy*.4)} ${f(dx)} ${f(dy)}q${f(-dx*.6-k*.4)} ${f(-dy*.35)} ${f(-dx)} ${f(-dy)}`,cols[Math.min(cols.length-1,Math.floor((1-(y-cy+R*.72)/(R*1.44))*cols.length*.9+r()*.9))|0])}};
- const dk=['#1d4a3a','#28594a','#356a55'],lt=['#2f6a4c','#4b8759','#77a867','#a8c878'];
- [[1010,520,210],[1440,560,220],[1230,330,240]].forEach(([x,y,R])=>leafy(x,y,R,230,dk));
- limb('M1290 1300C1280 1080 1190 900 1040 640',64);limb('M1290 1260C1310 1000 1390 860 1470 620',58);limb('M1280 1060C1260 860 1250 660 1236 400',46);limb('M1130 790C1060 760 1000 700 930 640',26);limb('M1400 850C1450 800 1520 770 1580 720',26);
- [[980,600,200],[1480,640,190],[1240,440,260],[1120,330,170],[1390,350,190]].forEach(([x,y,R])=>leafy(x,y,R,190,lt));
- o.push('</g></g>');
- P(`M1236 ${G+30}C1258 2000 1250 1600 1262 1240C1270 1200 1310 1200 1322 1240C1340 1600 1346 2000 1384 ${G+30}Z`,'url(#tr)');
- for(let i=0;i<16;i++){const y=1330+i*58,x=1262+r()*50;L(`M${f(x)} ${y}q${f(8-r()*18)} 24 ${f(6-r()*10)} ${f(40+r()*40)}`,i%3?'#b7a593':'#a0634a',5+r()*7,'opacity=".55"')}
- L('M1286 1420C1180 1400 1120 1370 1060 1366',30-4);L('M1286 1420C1180 1400 1120 1370 1060 1366','#e9dfcf',17);o.push('<ellipse cx="1056" cy="1366" rx="9" ry="14" fill="#c98f5c" stroke="#8d7f78" stroke-width="3"/>');
- /* hedge, squared up on one side and still shaggy on the other */
- P(`M690 1580Q690 1552 718 1550H1130Q1158 1552 1158 1580V${G}H690Z`,'#1c4c33');
- o.push('<g clip-path="url(#hc)">');for(let i=0;i<900;i++){const x=690+r()*468,y=1550+r()*750,s=10+r()*13,t=(x-690)/468*.5+(y-1550)/750*.5+r()*.35;P(`M${f(x-s)} ${f(y)}Q${f(x)} ${f(y-s)} ${f(x+s)} ${f(y)}Q${f(x)} ${f(y+s*.6)} ${f(x-s)} ${f(y)}`,t<.35?'#6fa552':t<.6?'#3f8049':t<.85?'#2b6540':'#1a4730')}o.push('</g>');
- for(let i=0;i<34;i++){const x=930+r()*222,H=50+r()*110,k=(r()-.5)*50,c=r()>.5?'#3f8049':'#2b6540';L(`M${f(x)} 1562q${f(k*.2)} ${f(-H*.6)} ${f(k)} ${f(-H)}`,c,5);for(let t=.25;t<=1;t+=.15)for(const s of[-1,1])P(`M${f(x+k*t*t)} ${f(1562-H*t)}q${s*8} -20 ${s*24} -15q${-s*4} 17 ${-s*24} 15Z`,r()>.5?'#6fa552':'#4b9150')}
- o.push('<g id="under">');
+ o.push('<defs><linearGradient id="so" x2="0" y2="1"><stop stop-color="#6b3a22"/><stop offset=".45" stop-color="#43231a"/><stop offset="1" stop-color="#24130f"/></linearGradient></defs>');
  P(`M0 ${G}H1600V4200H0Z`,'url(#so)');
  [[.06,'#4b2818',.9],[.24,'#8a4d2b',.35],[.46,'#5a3021',.6],[.7,'#2f1813',.7]].forEach(([k,c,a],i)=>{const y=G+k*1900;let d=`M0 ${f(y)}`;for(let x=0;x<=1600;x+=40)d+=`L${x} ${f(y+Math.sin(x/170+i*3)*22+Math.sin(x/61+i)*8)}`;for(let x=1600;x>=0;x-=40)d+=`L${x} ${f(y+110+Math.sin(x/140+i*5)*30)}`;P(d+'Z',c,`opacity="${a}"`)});
  for(let i=0;i<150;i++){const x=r()*1600,y=G+140+r()*1700,s=5+r()*r()*44,c=['#9b7a63','#7a5a49','#b89a80','#5c4037'][r()*4|0];P(`M${f(x-s)} ${f(y)}Q${f(x-s*.8)} ${f(y-s*.8)} ${f(x)} ${f(y-s*.7)}T${f(x+s)} ${f(y)}Q${f(x+s*.6)} ${f(y+s*.7)} ${f(x)} ${f(y+s*.6)}T${f(x-s)} ${f(y)}Z`,c,'opacity=".8"')}
- o.push('</g>');
- /* retaining wall holding the bank on the right */
- P(`M1416 1996Q1510 1962 1600 1966V${G+4}H1416Z`,'#4b2818');P('M1408 1998Q1500 1944 1600 1948V1980Q1500 1974 1408 2006Z','#7bae45');
- for(let row=0;row<6;row++){const y=G-58-row*50;for(const[x,w]of row%2?[[1396,46],[1446,74]]:[[1396,72],[1472,50]]){P(`M${f(x+6)} ${y}H${f(x+w-6)}Q${f(x+w)} ${y} ${f(x+w)} ${y+8}V${y+38}Q${f(x+w)} ${y+46} ${f(x+w-8)} ${y+46}H${f(x+8)}Q${f(x)} ${y+46} ${f(x)} ${y+38}V${y+8}Z`,['#c9a77c','#b98f63','#dcc09a','#a67d57'][r()*4|0]);L(`M${f(x+8)} ${y+4}H${f(x+w-10)}`,'#f1dcbb',3,'opacity=".7"')}}
  /* roots, drawn as you go down */
- o.push(`<clipPath id="rc"><circle id="rcc" cx="1310" cy="${G}" r="0"/></clipPath><g clip-path="url(#rc)" id="roots">`);
+ 
  const root=(x,y,a,w,n)=>{let d=`M${f(x)} ${f(y)}`,X=x,Y=y;for(let i=0;i<n;i++){a+=(r()-.5)*.7;a=clamp(a,.25,2.9);const l=46+r()*40;const ox=X,oy=Y;X+=Math.cos(a)*l;Y+=Math.sin(a)*l;d+=i?`Q${f(ox)} ${f(oy)} ${f((ox+X)/2)} ${f((oy+Y)/2)}`:`L${f((ox+X)/2)} ${f((oy+Y)/2)}`;if(w>6&&i>0&&r()>.45)root((ox+X)/2,(oy+Y)/2,a+(r()>.5?.8:-.8),w*.5,Math.ceil(n*.7))}L(d,'#cdb79c',w)};
- [.7,1.15,1.6,2.05,2.5].forEach(a=>root(1310,G+16,a,24,9));o.push('</g>');
- /* mower */
- const mower=`<g><path d="M392 ${G-92}L500 ${G-262}H548" fill="none" stroke="#23312a" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M392 ${G-104}Q440 ${G-150} 486 ${G-46}L404 ${G-44}Z" fill="#4d5f55"/><path d="M206 ${G-40}Q210 ${G-92} 262 ${G-96}H380Q414 ${G-92} 418 ${G-40}Z" fill="#d3203c"/><path d="M206 ${G-40}Q207 ${G-56} 212 ${G-66}H414Q418 ${G-54} 418 ${G-40}Z" fill="#9c1530"/><rect x="262" y="${G-150}" width="100" height="58" rx="10" fill="#23312a"/><rect x="276" y="${G-172}" width="72" height="26" rx="8" fill="#3a4a42"/>${[0,1,2].map(i=>`<path d="M274 ${G-136+i*13}H350" stroke="#5d7066" stroke-width="5"/>`).join('')}${[[236,34],[396,40]].map(([x,q])=>`<circle cx="${x}" cy="${G-q-6}" r="${q}" fill="#17211c"/><circle cx="${x}" cy="${G-q-6}" r="${q*.55}" fill="#e9ece6"/><circle cx="${x}" cy="${G-q-6}" r="${q*.16}" fill="#17211c"/>`).join('')}</g>`;
- for(let i=0;i<120;i++){const x=r()*214,H=70+r()*110;P(`M${f(x)} ${G}q4 ${f(-H*.6)} ${f(r()*40-10)} ${f(-H)}q-8 ${f(H*.5)} -10 ${f(H)}Z`,['#3f7230','#5d8f36','#7bae45','#8dbb4c'][r()*4|0])}
- o.push(mower);
- /* turf roll, pavers, mulch */
- P(`M0 ${G-14}H1600V${G+26}H0Z`,'#5d8f36');for(let x=0;x<1600;x+=7){const h=24+r()*22,s=x<210?1.4:x<560?.55:x<690?2.2:1;P(`M${x} ${G+4}q${f(3+r()*6)} ${f(-h*s*.6)} ${f(r()*14-5)} ${f(-h*s)}q${f(4)} ${f(h*s*.5)} 5 ${f(h*s)}Z`,['#5d8f36','#7bae45','#9bc957','#447a33'][r()*4|0])}
- for(let i=0;i<4;i++){const x=708+i*112;P(`M${x} ${G-22}H${x+104}V${G+22}H${x}Z`,'#a9b0a6');P(`M${x} ${G-22}H${x+104}V${G-10}H${x}Z`,'#dfe4da')}P(`M700 ${G+22}H1164V${G+58}H700Z`,'#d9b676');
- for(let i=0;i<150;i++){const x=1160+r()*170,y=G-26+r()*40,l=12+r()*22,a=r()*3;L(`M${f(x)} ${f(y)}l${f(Math.cos(a)*l)} ${f(Math.sin(a)*l*.4)}`,['#7a4527','#a05f36','#5c2f1c','#c08350'][r()*4|0],7)}
- /* a dandelion with the taproot people never get out */
- L(`M610 ${G-6}q-8 -80 4 -150`,'#7bae45',7);o.push(`<g fill="#f3c62e">${Array.from({length:14},(_,i)=>`<ellipse cx="614" cy="${G-184}" rx="7" ry="28" transform="rotate(${i*25.7} 614 ${G-158})"/>`).join('')}</g><circle cx="614" cy="${G-158}" r="13" fill="#d99a16"/>`);
- P(`M596 ${G+20}Q604 ${G+230} 622 ${G+430}Q628 ${G+200} 634 ${G+20}Z`,'#e6d3b4');[[90,-70],[170,60],[250,-46],[310,38]].forEach(([y,x])=>L(`M614 ${G+y}q${x*.5} 14 ${x} 56`,'#e6d3b4',4));
+ [.7,1.15,1.6,2.05,2.5].forEach(a=>root(1310,G+16,a,24,9));
  P(`M760 ${G+640}q40 -44 84 -8t80 -4q10 22 -14 24q-40 18 -76 -6q-36 -16 -62 14q-20 0 -12 -20Z`,'#d8877f');
  /* the burrow */
  const by=G+1330;P(`M1600 ${by-430}C1500 ${by-420} 1440 ${by-330} 1370 ${by-250}C1240 ${by-300} 960 ${by-290} 830 ${by-160}C740 ${by-60} 780 ${by+110} 900 ${by+130}H1400C1520 ${by+100} 1550 ${by-60} 1600 ${by-160}Z`,'#140908');
@@ -418,19 +403,23 @@ const G=2300; /* lawn level in the drawing */
  o.push(`<g fill="#6b3a22">${Array.from({length:12},(_,i)=>`<circle class="dirt" cx="${850+r()*40}" cy="${by+20+r()*60}" r="${f(4+r()*7)}" style="animation-delay:${f(-i*.11)}s"/>`).join('')}</g><g transform="translate(870 ${by-136}) scale(1.16)" fill="#d6b99c"><use href="#vark"/><circle cx="104" cy="82" r="4.5" fill="#24130f"/></g>`);
  $('world').innerHTML=o.join('');
 }
-const world=$('world'),dig=$('jobs'),items=[...$('card').children],canopy=$('canopy'),under=$('under'),rootsG=$('roots'),rcc=$('rcc');
-/* where the camera sits for each job: x, y, width of the frame, height off the lawn in metres, panel and text colour */
-const stops=[[1225,600,1080,9,'#cfe3ea'],[960,1700,900,2,'#dfeaf0'],[1420,2130,520,.9,'#e8d6b4'],[330,2170,640,.03,'#a9cf58'],[900,2270,620,0,'#dfe4da'],[660,2480,760,-.2,'#4b2818','#fff'],[1140,3590,1000,-.7,'#24130f','#fff']];
+const dig=$('jobs'),items=[...$('card').children],shots=[...$('shots').children],wide=$('wide'),wideImg=wide.querySelector('img');
+/* metres above or below the lawn, panel colour, text colour */
+const stops=[[9,'#e6ddd2'],[2,'#c4e08a'],[.9,'#f0d3df'],[.03,'#f3d98a'],[0,'#d3dce2'],[-.2,'#0d3a22','#fff'],[-.7,'#4b2818','#fff'],[-1.5,'#24130f','#fff']];
+/* the top edge of each photo is a row of grass blades */
+const tr=rng(9),BL=26,teeth=Array.from({length:BL},()=>[.35+tr()*.65,(tr()-.5)*2.4]);
+const edge=t=>{if(t>=1)return'none';if(t<=0)return'inset(100% 0 0 0)';const y=112-t*126,tall=15,p=['0% 120%'];
+ teeth.forEach(([k,l],i)=>{const x=i/BL*100,w=100/BL;p.push(`${x.toFixed(2)}% ${(y+tall).toFixed(2)}%`,`${(x+w*.3+l*.4).toFixed(2)}% ${(y+tall*(1-k*.6)).toFixed(2)}%`,`${(x+w*.5+l).toFixed(2)}% ${(y+tall*(1-k)).toFixed(2)}%`,`${(x+w*.72+l*.4).toFixed(2)}% ${(y+tall*(1-k*.6)).toFixed(2)}%`)});
+ p.push(`100% ${(y+tall).toFixed(2)}%`,'100% 120%');return`polygon(${p.join()})`};
 let cur=-1;
 function section(){
- const b=dig.getBoundingClientRect(),H=innerHeight;if(b.top>H*1.2||b.bottom<-H*.2)return;
- const p=clamp(-b.top/(b.height-H)),n=stops.length,q=clamp(p*n-.5,0,n-1),i=Math.floor(q),t=sm(.2,.8,q-i),A=stops[i],B=stops[Math.min(n-1,i+1)],a=world.clientWidth/world.clientHeight,at=k=>mix(A[k],B[k],t);
- let w=at(2)+Math.sin(t*Math.PI)*120,h=w/a;if(h<w*.95&&a>1.05){h=w*.95;w=h*a}w=Math.min(w,1600);h=w/a;
- const x=clamp(at(0)-w/2,0,1600-w),y=clamp(at(1)-h/2,0,4200-h),m=at(3);
- world.setAttribute('viewBox',[x,y,w,h].map(v=>v.toFixed(1)).join(' '));
- canopy.style.display=y>1450?'none':'';under.style.display=rootsG.style.display=y+h<G?'none':'';
- rcc.setAttribute('r',still?2000:sm(4.15,5.7,q)*1500);
- const k=Math.round(q);if(k!==cur){cur=k;items.forEach((e,j)=>{e.classList.toggle('on',j===k);e.classList.toggle('was',j<k)});const v=$('view').style;v.setProperty('--panel',stops[k][4]);v.setProperty('--tone',stops[k][5]||'#0c2016')}
+ const H=innerHeight,wb=wide.getBoundingClientRect();
+ if(!still&&wb.top<H&&wb.bottom>0){const t=sm(0,1,clamp((H*.75-wb.top)/(H*1.15))),i=1-t;wideImg.style.clipPath=t>=1?'none':`inset(${(i*16).toFixed(2)}% ${(i*24).toFixed(2)}% round ${(i*8).toFixed(1)}px)`;wideImg.style.transform=`scale(${(1.18-.18*clamp((H-wb.top)/(wb.height)))})`}
+ const b=dig.getBoundingClientRect();if(b.top>H*1.2||b.bottom<-H*.2)return;
+ const p=clamp(-b.top/(b.height-H)),n=stops.length,q=clamp(p*n-.5,0,n-1),i=Math.floor(q),t=sm(.2,.8,q-i),m=mix(stops[i][0],stops[Math.min(n-1,i+1)][0],t);
+ shots.forEach((e,j)=>{const a=j===0?1:sm(.2,.8,q-j+1),gone=j<n-1&&q-j>=.8;e.style.visibility=a<=0||gone?'hidden':'visible';if(a<=0||gone)return;
+  e.style.clipPath=still?(a>.5?'none':'inset(100% 0 0 0)'):edge(a);if(!still)e.firstElementChild.style.transform=`translateY(${((j-q)*6).toFixed(2)}%)`});
+ const k=Math.round(q);if(k!==cur){cur=k;items.forEach((e,j)=>{e.classList.toggle('on',j===k);e.classList.toggle('was',j<k)});const v=$('view').style;v.setProperty('--panel',stops[k][1]);v.setProperty('--tone',stops[k][2]||'#0c2016')}
  const mm=Math.round(Math.abs(m)*1000);$('depth').textContent=mm>=1000?(mm/1000).toFixed(1)+' m':mm<5?'0 mm':mm+' mm';$('where').textContent=mm<5?'ground level':m>0?'above the lawn':'under the lawn';
 }
 
